@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>غذائي</title>
+    <meta name="description" content="غذائي: سجّل أكلك وتابع سعراتك وبروتينك وماءك ونشاطك كل يوم." />
+    <meta name="theme-color" content="#EDF2EF" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="غذائي" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="preload" href="fonts/alexandria-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="app.css" />
+    <script>
+      // يطبّق المظهر قبل أول رسم لتجنّب وميض الألوان
+      (function () {
+        try {
+          var s = JSON.parse(localStorage.getItem('ghithai_settings') || '{}');
+          var dark = s.theme === 'dark' || (s.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+          document.querySelector('meta[name="theme-color"]').content = dark ? '#0F1E1C' : '#EDF2EF';
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <main id="app" class="app">
+      <section id="screen-home" aria-label="اليوم"></section>
+      <section id="screen-foods" aria-label="الأطعمة" hidden></section>
+      <section id="screen-stats" aria-label="التقدّم" hidden></section>
+      <section id="screen-activity" aria-label="النشاط" hidden></section>
+    </main>
+    <nav id="tabbar" aria-label="التنقل الرئيسي"></nav>
+    <div id="sheets"></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <noscript><p style="padding: 24px; text-align: center">يحتاج غذائي إلى تفعيل JavaScript ليعمل.</p></noscript>
+
+    <script src="js/icons.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/photos.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/home.js"></script>
+    <script src="js/log.js"></script>
+    <script src="js/foods.js"></script>
+    <script src="js/stats.js"></script>
+    <script src="js/activity.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/onboarding.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
